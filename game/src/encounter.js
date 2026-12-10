@@ -14,8 +14,11 @@ export const OPTIONS = [
 export function optionCosts(enc, player) {
   const hasRations = player.gear.includes('rations') && player.rations > 0;
   const hasLantern = player.gear.includes('lantern');
+  const fightLine = player.hp <= 6
+    ? 'FIGHT  — lose 6 HP, gain 2 STAMINA — WARNING: this could kill you'
+    : 'FIGHT  — lose 6 HP, gain 2 STAMINA (adrenaline)';
   return [
-    { key: '1', name: 'FIGHT', line: 'FIGHT  — lose 6 HP, gain 2 STAMINA (adrenaline)', ok: true, hp: -6, stamina: 2 },
+    { key: '1', name: 'FIGHT', line: fightLine, ok: true, hp: -6, stamina: 2 },
     {
       key: '2', name: 'LURE',
       line: hasRations

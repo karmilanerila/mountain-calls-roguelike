@@ -31,6 +31,7 @@ export function makeRng(seedText) {
       return min + Math.floor(next() * (max - min + 1));
     },
     pick(list) {
+      if (list.length === 0) throw new Error('makeRng.pick: empty list');
       return list[Math.floor(next() * list.length)];
     },
     chance(p) {
